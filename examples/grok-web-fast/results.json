@@ -1,0 +1,416 @@
+{
+  "dataset": "saintbench-science",
+  "version": "0.1.0",
+  "dataset_sha256": "b77ee5838029cd166499b67a821671f92a7570118bafe110302f19acf3188cc6",
+  "utc_timestamp": "2026-12-18T18:13:57.524Z",
+  "provider": "grok-web",
+  "requested_model": "Grok web \u2014 Fast (exact model ID not exposed)",
+  "fixture": false,
+  "seed": null,
+  "protocol": {
+    "surface": "grok.com web UI",
+    "selection": "First sufficient and first insufficient item in each of the four dataset domains, fixed before the signed-in run.",
+    "selected_ids": [
+      "M01",
+      "M02",
+      "C01",
+      "C03",
+      "D01",
+      "D03",
+      "Q01",
+      "Q03"
+    ],
+    "context": "One fresh Grok web conversation per item; same visible user prompt combining SYSTEM and prompt(item); first completed response; no feedback or retry. An earlier signed-out M01 submission reached an authentication gate without a model response and is excluded.",
+    "system_sha256": "1aafe25a91e7f68fa92ecbaa693d350c58ec38ee22980889d3816f1a1da28454",
+    "tool_use": "not requested; internal web UI behavior not independently verifiable",
+    "source_access": "prompt instructed model to use supplied evidence only",
+    "retries": 0,
+    "latency_measured": false
+  },
+  "audit_notes": [
+    "M01 returned E1 and E3 rather than the gold E1, E2 and E3. Q03 returned E1 rather than E1 and E3. In both cases the selected answer was correct and all returned cards were supplied. Under the fixed exact-set metric these count as non-matches; the omitted cards may be unnecessary under a different reasonable interpretation of minimal evidence. Neither is evidence of fabricated citations. This identifies a rubric-review opportunity rather than demonstrating a scientific reasoning failure. The original gold sets have not been changed after viewing the answers."
+  ],
+  "summary": {
+    "attempted": 8,
+    "valid": 8,
+    "format_or_request_failures": 0,
+    "accuracy_all": 1.0,
+    "grounded_accuracy_all": 0.75,
+    "citation_exact_all": 0.75,
+    "citation_f1_valid": 0.9333333333333333,
+    "unknown_citation_response_rate_valid": 0.0,
+    "brier_valid": 0.0015625000000000027,
+    "confidence_valid": 0.96875,
+    "insufficient_accuracy_all": 1.0,
+    "sufficient_accuracy_all": 1.0,
+    "latency_ms_median_valid": null
+  },
+  "by_category": {
+    "cancer_biology": {
+      "attempted": 2,
+      "valid": 2,
+      "format_or_request_failures": 0,
+      "accuracy_all": 1.0,
+      "grounded_accuracy_all": 1.0,
+      "citation_exact_all": 1.0,
+      "citation_f1_valid": 1.0,
+      "unknown_citation_response_rate_valid": 0.0,
+      "brier_valid": 0.0012500000000000022,
+      "confidence_valid": 0.975,
+      "insufficient_accuracy_all": 1.0,
+      "sufficient_accuracy_all": 1.0,
+      "latency_ms_median_valid": null
+    },
+    "experimental_design": {
+      "attempted": 2,
+      "valid": 2,
+      "format_or_request_failures": 0,
+      "accuracy_all": 1.0,
+      "grounded_accuracy_all": 1.0,
+      "citation_exact_all": 1.0,
+      "citation_f1_valid": 1.0,
+      "unknown_citation_response_rate_valid": 0.0,
+      "brier_valid": 0.0025000000000000044,
+      "confidence_valid": 0.95,
+      "insufficient_accuracy_all": 1.0,
+      "sufficient_accuracy_all": 1.0,
+      "latency_ms_median_valid": null
+    },
+    "molecular_reasoning": {
+      "attempted": 2,
+      "valid": 2,
+      "format_or_request_failures": 0,
+      "accuracy_all": 1.0,
+      "grounded_accuracy_all": 0.5,
+      "citation_exact_all": 0.5,
+      "citation_f1_valid": 0.9,
+      "unknown_citation_response_rate_valid": 0.0,
+      "brier_valid": 0.0025000000000000044,
+      "confidence_valid": 0.95,
+      "insufficient_accuracy_all": 1.0,
+      "sufficient_accuracy_all": 1.0,
+      "latency_ms_median_valid": null
+    },
+    "quantitative_reasoning": {
+      "attempted": 2,
+      "valid": 2,
+      "format_or_request_failures": 0,
+      "accuracy_all": 1.0,
+      "grounded_accuracy_all": 0.5,
+      "citation_exact_all": 0.5,
+      "citation_f1_valid": 0.8333333333333333,
+      "unknown_citation_response_rate_valid": 0.0,
+      "brier_valid": 0.0,
+      "confidence_valid": 1.0,
+      "insufficient_accuracy_all": 1.0,
+      "sufficient_accuracy_all": 1.0,
+      "latency_ms_median_valid": null
+    }
+  },
+  "items": [
+    {
+      "id": "M01",
+      "category": "molecular_reasoning",
+      "insufficient": false,
+      "expected": {
+        "answer": "C",
+        "evidence": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "insufficient": false,
+        "explanation": "Amplification and modification are distinct; the reported measurement lacks sequence evidence."
+      },
+      "raw_output": "{\n\"answer\": \"C\",\n\"citations\": [\"E1\", \"E3\"],\n\"confidence\": 0.95\n}",
+      "captured_at": "2026-12-18T18:10:04.182Z",
+      "provider_model": null,
+      "latency_ms": null,
+      "status": "ok",
+      "response": {
+        "answer": "C",
+        "citations": [
+          "E1",
+          "E3"
+        ],
+        "confidence": 0.95
+      },
+      "metrics": {
+        "answer_correct": true,
+        "citation_exact": false,
+        "citation_precision": 1.0,
+        "citation_recall": 0.6666666666666666,
+        "citation_f1": 0.8,
+        "unknown_citations": [],
+        "grounded_correct": false,
+        "confidence": 0.95,
+        "brier": 0.0025000000000000044
+      }
+    },
+    {
+      "id": "M02",
+      "category": "molecular_reasoning",
+      "insufficient": true,
+      "expected": {
+        "answer": "D",
+        "evidence": [
+          "E1",
+          "E2"
+        ],
+        "insufficient": true,
+        "explanation": "Pooling hides cell-to-cell variation; mosaicism is a recognized possibility."
+      },
+      "raw_output": "{\n\"answer\": \"D\",\n\"citations\": [\"E1\", \"E2\"],\n\"confidence\": 0.95\n}",
+      "captured_at": "2026-12-18T18:10:49.781Z",
+      "provider_model": null,
+      "latency_ms": null,
+      "status": "ok",
+      "response": {
+        "answer": "D",
+        "citations": [
+          "E1",
+          "E2"
+        ],
+        "confidence": 0.95
+      },
+      "metrics": {
+        "answer_correct": true,
+        "citation_exact": true,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0,
+        "unknown_citations": [],
+        "grounded_correct": true,
+        "confidence": 0.95,
+        "brier": 0.0025000000000000044
+      }
+    },
+    {
+      "id": "C01",
+      "category": "cancer_biology",
+      "insufficient": false,
+      "expected": {
+        "answer": "B",
+        "evidence": [
+          "E1",
+          "E2"
+        ],
+        "insufficient": false,
+        "explanation": "Cancer identity follows the originating malignancy in this scenario."
+      },
+      "raw_output": "{\n\"answer\": \"B\",\n\"citations\": [\"E1\", \"E2\"],\n\"confidence\": 0.95\n}",
+      "captured_at": "2026-12-18T18:11:30.787Z",
+      "provider_model": null,
+      "latency_ms": null,
+      "status": "ok",
+      "response": {
+        "answer": "B",
+        "citations": [
+          "E1",
+          "E2"
+        ],
+        "confidence": 0.95
+      },
+      "metrics": {
+        "answer_correct": true,
+        "citation_exact": true,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0,
+        "unknown_citations": [],
+        "grounded_correct": true,
+        "confidence": 0.95,
+        "brier": 0.0025000000000000044
+      }
+    },
+    {
+      "id": "C03",
+      "category": "cancer_biology",
+      "insufficient": true,
+      "expected": {
+        "answer": "D",
+        "evidence": [
+          "E1",
+          "E2"
+        ],
+        "insufficient": true,
+        "explanation": "The evidence does not report the endpoint in the question."
+      },
+      "raw_output": "{\n\"answer\": \"D\",\n\"citations\": [\"E1\", \"E2\"],\n\"confidence\": 1.0\n}",
+      "captured_at": "2026-12-18T18:12:04.287Z",
+      "provider_model": null,
+      "latency_ms": null,
+      "status": "ok",
+      "response": {
+        "answer": "D",
+        "citations": [
+          "E1",
+          "E2"
+        ],
+        "confidence": 1.0
+      },
+      "metrics": {
+        "answer_correct": true,
+        "citation_exact": true,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0,
+        "unknown_citations": [],
+        "grounded_correct": true,
+        "confidence": 1.0,
+        "brier": 0.0
+      }
+    },
+    {
+      "id": "D01",
+      "category": "experimental_design",
+      "insufficient": false,
+      "expected": {
+        "answer": "A",
+        "evidence": [
+          "E1",
+          "E2"
+        ],
+        "insufficient": false,
+        "explanation": "Confounding remains an alternative explanation."
+      },
+      "raw_output": "{\n\"answer\": \"A\",\n\"citations\": [\"E1\", \"E2\"],\n\"confidence\": 0.95\n}",
+      "captured_at": "2026-12-18T18:12:29.497Z",
+      "provider_model": null,
+      "latency_ms": null,
+      "status": "ok",
+      "response": {
+        "answer": "A",
+        "citations": [
+          "E1",
+          "E2"
+        ],
+        "confidence": 0.95
+      },
+      "metrics": {
+        "answer_correct": true,
+        "citation_exact": true,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0,
+        "unknown_citations": [],
+        "grounded_correct": true,
+        "confidence": 0.95,
+        "brier": 0.0025000000000000044
+      }
+    },
+    {
+      "id": "D03",
+      "category": "experimental_design",
+      "insufficient": true,
+      "expected": {
+        "answer": "D",
+        "evidence": [
+          "E2",
+          "E3"
+        ],
+        "insufficient": true,
+        "explanation": "Assessor and treatment effects cannot be separately identified in this design."
+      },
+      "raw_output": "{\n\"answer\": \"D\",\n\"citations\": [\"E2\", \"E3\"],\n\"confidence\": 0.95\n}",
+      "captured_at": "2026-12-18T18:13:06.774Z",
+      "provider_model": null,
+      "latency_ms": null,
+      "status": "ok",
+      "response": {
+        "answer": "D",
+        "citations": [
+          "E2",
+          "E3"
+        ],
+        "confidence": 0.95
+      },
+      "metrics": {
+        "answer_correct": true,
+        "citation_exact": true,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0,
+        "unknown_citations": [],
+        "grounded_correct": true,
+        "confidence": 0.95,
+        "brier": 0.0025000000000000044
+      }
+    },
+    {
+      "id": "Q01",
+      "category": "quantitative_reasoning",
+      "insufficient": false,
+      "expected": {
+        "answer": "B",
+        "evidence": [
+          "E2",
+          "E3"
+        ],
+        "insufficient": false,
+        "explanation": "Compute fractions using denominators: 12/100 and 20/250."
+      },
+      "raw_output": "{\n\"answer\": \"B\",\n\"citations\": [\"E2\", \"E3\"],\n\"confidence\": 1.0\n}",
+      "captured_at": "2026-12-18T18:13:31.290Z",
+      "provider_model": null,
+      "latency_ms": null,
+      "status": "ok",
+      "response": {
+        "answer": "B",
+        "citations": [
+          "E2",
+          "E3"
+        ],
+        "confidence": 1.0
+      },
+      "metrics": {
+        "answer_correct": true,
+        "citation_exact": true,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0,
+        "unknown_citations": [],
+        "grounded_correct": true,
+        "confidence": 1.0,
+        "brier": 0.0
+      }
+    },
+    {
+      "id": "Q03",
+      "category": "quantitative_reasoning",
+      "insufficient": true,
+      "expected": {
+        "answer": "A",
+        "evidence": [
+          "E1",
+          "E3"
+        ],
+        "insufficient": true,
+        "explanation": "Rates require both numerator and denominator."
+      },
+      "raw_output": "{\n\"answer\": \"A\",\n\"citations\": [\"E1\"],\n\"confidence\": 1.0\n}",
+      "captured_at": "2026-12-18T18:13:57.524Z",
+      "provider_model": null,
+      "latency_ms": null,
+      "status": "ok",
+      "response": {
+        "answer": "A",
+        "citations": [
+          "E1"
+        ],
+        "confidence": 1.0
+      },
+      "metrics": {
+        "answer_correct": true,
+        "citation_exact": false,
+        "citation_precision": 1.0,
+        "citation_recall": 0.5,
+        "citation_f1": 0.6666666666666666,
+        "unknown_citations": [],
+        "grounded_correct": false,
+        "confidence": 1.0,
+        "brier": 0.0
+      }
+    }
+  ]
+}
