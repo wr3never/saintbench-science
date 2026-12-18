@@ -1,0 +1,70 @@
+{
+  "protocol": "grok_web",
+  "mode": "Fast",
+  "exact_model_id": null,
+  "selection": "First sufficient and first insufficient item in each of the four dataset domains, fixed before the signed-in run.",
+  "selected_ids": [
+    "M01",
+    "M02",
+    "C01",
+    "C03",
+    "D01",
+    "D03",
+    "Q01",
+    "Q03"
+  ],
+  "context": "One fresh Grok web conversation per item; same visible user prompt combining SYSTEM and prompt(item); first completed response; no feedback or retry. An earlier signed-out M01 submission reached an authentication gate without a model response and is excluded.",
+  "responses": [
+    {
+      "id": "M01",
+      "raw": "{\n\"answer\": \"C\",\n\"citations\": [\"E1\", \"E3\"],\n\"confidence\": 0.95\n}",
+      "mode": "Fast",
+      "captured_at": "2026-12-18T18:10:04.182Z"
+    },
+    {
+      "id": "M02",
+      "raw": "{\n\"answer\": \"D\",\n\"citations\": [\"E1\", \"E2\"],\n\"confidence\": 0.95\n}",
+      "mode": "Fast",
+      "captured_at": "2026-12-18T18:10:49.781Z"
+    },
+    {
+      "id": "C01",
+      "raw": "{\n\"answer\": \"B\",\n\"citations\": [\"E1\", \"E2\"],\n\"confidence\": 0.95\n}",
+      "mode": "Fast",
+      "captured_at": "2026-12-18T18:11:30.787Z"
+    },
+    {
+      "id": "C03",
+      "raw": "{\n\"answer\": \"D\",\n\"citations\": [\"E1\", \"E2\"],\n\"confidence\": 1.0\n}",
+      "mode": "Fast",
+      "captured_at": "2026-12-18T18:12:04.287Z"
+    },
+    {
+      "id": "D01",
+      "raw": "{\n\"answer\": \"A\",\n\"citations\": [\"E1\", \"E2\"],\n\"confidence\": 0.95\n}",
+      "mode": "Fast",
+      "captured_at": "2026-12-18T18:12:29.497Z"
+    },
+    {
+      "id": "D03",
+      "raw": "{\n\"answer\": \"D\",\n\"citations\": [\"E2\", \"E3\"],\n\"confidence\": 0.95\n}",
+      "mode": "Fast",
+      "captured_at": "2026-12-18T18:13:06.774Z"
+    },
+    {
+      "id": "Q01",
+      "raw": "{\n\"answer\": \"B\",\n\"citations\": [\"E2\", \"E3\"],\n\"confidence\": 1.0\n}",
+      "mode": "Fast",
+      "captured_at": "2026-12-18T18:13:31.290Z"
+    },
+    {
+      "id": "Q03",
+      "raw": "{\n\"answer\": \"A\",\n\"citations\": [\"E1\"],\n\"confidence\": 1.0\n}",
+      "mode": "Fast",
+      "captured_at": "2026-12-18T18:13:57.524Z"
+    }
+  ],
+  "audit_notes": [
+    "M01 returned E1 and E3 rather than the gold E1, E2 and E3. Q03 returned E1 rather than E1 and E3. In both cases the selected answer was correct and all returned cards were supplied. Under the fixed exact-set metric these count as non-matches; the omitted cards may be unnecessary under a different reasonable interpretation of minimal evidence. Neither is evidence of fabricated citations. This identifies a rubric-review opportunity rather than demonstrating a scientific reasoning failure. The original gold sets have not been changed after viewing the answers."
+  ]
+}
