@@ -117,7 +117,7 @@ def summarize(rows):
             "brier_valid":average("brier"),"confidence_valid":average("confidence"),
             "insufficient_accuracy_all":sum(r.get("metrics",{}).get("answer_correct",False) for r in insuff)/len(insuff) if insuff else None,
             "sufficient_accuracy_all":sum(r.get("metrics",{}).get("answer_correct",False) for r in sufficient)/len(sufficient) if sufficient else None,
-            "latency_ms_median_valid":statistics.median([r["latency_ms"] for r in valid]) if valid else None}
+            "latency_ms_median_valid":statistics.median(latencies) if (latencies := [r["latency_ms"] for r in valid if r.get("latency_ms") is not None]) else None}
 
 def xai_request(path, key, payload=None, timeout=120):
     if not key:
