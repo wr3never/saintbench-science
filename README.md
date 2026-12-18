@@ -12,7 +12,15 @@ This is an independent, AI-assisted portfolio project from Katherine Saint Hedge
 | ---: | ---: | ---: |
 | Balanced answer positions | Six questions per domain | Explicit recognition of missing evidence |
 
-**Evaluation status:** The dataset, scoring harness and offline tests are implemented. No live Grok scores have been collected or claimed. The [example report](examples/random-baseline/report.md) is an intentionally random baseline, not a language model.
+**First live result (December 18, 2026): Grok web, Fast mode.** Eight predetermined questions (two per domain), each in a separate chat, scored against the unchanged answer key. Exact backend model ID was not exposed.
+
+| Answer accuracy | Exact grounded accuracy | Insufficient-evidence accuracy | Unknown citation IDs |
+| ---: | ---: | ---: | ---: |
+| 8/8 (100%) | 6/8 (75%) | 4/4 (100%) | 0 |
+
+[Read the pilot report](examples/grok-web-fast/report.md) · [Captured responses](examples/grok-web-fast/capture.json) · [Scored results](examples/grok-web-fast/results.json)
+
+Two correct answers used fewer cards than the gold citation sets. Both cited only supplied cards; the discrepancies warrant review of the strict minimal-set rubric, not a claim of hallucination. This is an exploratory public eight-item pilot, not a full or independently validated benchmark. The [random baseline](examples/random-baseline/report.md) is an offline fixture, not a model.
 
 ## What is evaluated
 
@@ -38,6 +46,16 @@ python saintbench.py --provider oracle --out runs/oracle
 ```
 
 The random baseline guesses among four choices and supplies no citations; the oracle deliberately returns the answer key to validate the scorer. Neither is a model benchmark result.
+
+### Reproduce the web-pilot scoring
+
+The web run used the visible Fast mode and combined the same instruction and item prompt in fresh conversations. To reproduce scoring without a key:
+
+```bash
+python web_eval.py examples/grok-web-fast/capture.json --out runs/grok-web
+```
+
+This scores the preserved response text rather than rerunning Grok. No backend model ID or latency is inferred.
 
 ### Evaluate Grok (live API, optional)
 
@@ -74,8 +92,10 @@ A public answer key makes this useful as a reproducible **pilot**, not a protect
 ```
 data/science_v0.1.json     Original pilot items and source registry
 saintbench.py             Prompt builder, API adapter, scoring and reports
-tests/test_saintbench.py  Offline validation and mocked provider tests
+web_eval.py                Import and score captured web responses
+tests/                    Offline validation, mocked provider and web-import tests
 examples/random-baseline/ Example report and raw results (synthetic baseline)
+examples/grok-web-fast/    Live eight-item web capture and report
 .github/workflows/test.yml Offline checks on push and pull requests
 ```
 
