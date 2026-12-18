@@ -1,0 +1,935 @@
+{
+  "dataset": "saintbench-science",
+  "version": "0.1.0",
+  "description": "Closed-evidence pilot; fictional scenarios and original paraphrases of public educational sources. Not clinical advice or a wet-lab protocol.",
+  "sources": {
+    "NHGRI-PCR": {
+      "title": "Polymerase Chain Reaction (PCR) Fact Sheet",
+      "url": "https://www.genome.gov/about-genomics/fact-sheets/Polymerase-Chain-Reaction-Fact-Sheet",
+      "publisher": "National Human Genome Research Institute"
+    },
+    "NHGRI-EDIT": {
+      "title": "What is genome editing?",
+      "url": "https://www.genome.gov/about-genomics/policy-issues/what-is-Genome-Editing",
+      "publisher": "National Human Genome Research Institute"
+    },
+    "NHGRI-RISK": {
+      "title": "What are the Ethical Concerns of Genome Editing?",
+      "url": "https://www.genome.gov/about-genomics/policy-issues/Genome-Editing/ethical-concerns",
+      "publisher": "National Human Genome Research Institute"
+    },
+    "NHGRI-USE": {
+      "title": "How is Genome Editing Used?",
+      "url": "https://www.genome.gov/about-genomics/policy-issues/Genome-Editing/How-genome-editing-is-used",
+      "publisher": "National Human Genome Research Institute"
+    },
+    "NCI-MET": {
+      "title": "Metastatic Cancer: When Cancer Spreads",
+      "url": "https://www.cancer.gov/types/metastatic-cancer",
+      "publisher": "National Cancer Institute"
+    },
+    "NCI-CANCER": {
+      "title": "What Is Cancer?",
+      "url": "https://www.cancer.gov/about-cancer/understanding/what-is-cancer",
+      "publisher": "National Cancer Institute"
+    },
+    "SYNTHETIC": {
+      "title": "Original fictional evidence card authored for SaintBench",
+      "url": null,
+      "publisher": "SaintBench"
+    }
+  },
+  "items": [
+    {
+      "id": "M01",
+      "category": "molecular_reasoning",
+      "question": "The team needs to tell whether a change occurred in the DNA sequence, rather than merely whether the segment is present. What conclusion is justified by the cards?",
+      "options": {
+        "A": "Absence of amplification demonstrates that genome editing succeeded.",
+        "B": "Gene editing and amplification provide equivalent evidence of a sequence change.",
+        "C": "An amplification signal alone cannot establish the sequence change.",
+        "D": "An amplification signal establishes that the sequence was changed."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "PCR makes many copies of selected DNA segments.",
+          "source": "NHGRI-PCR"
+        },
+        {
+          "id": "E2",
+          "text": "Genome editing alters genomic DNA.",
+          "source": "NHGRI-EDIT"
+        },
+        {
+          "id": "E3",
+          "text": "The team recorded the expected approximate size of the DNA product, but did not determine its base order.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "C",
+        "evidence": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "insufficient": false,
+        "explanation": "Amplification and modification are distinct; the reported measurement lacks sequence evidence."
+      }
+    },
+    {
+      "id": "M02",
+      "category": "molecular_reasoning",
+      "question": "A bulk DNA result suggests the intended change was present in a sample. Can the team conclude every cell carried that change?",
+      "options": {
+        "A": "Yes: bulk detection establishes that each cell has the change.",
+        "B": "No: the intended change must be absent from the sample.",
+        "C": "Yes, if the intended region was detectable.",
+        "D": "No. The bulk finding cannot establish uniform changes across cells."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "After genome editing, a population can contain cells with and without an edit.",
+          "source": "NHGRI-RISK"
+        },
+        {
+          "id": "E2",
+          "text": "The assay pooled DNA from the entire population.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E3",
+          "text": "The study included a separate unmodified control population.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "D",
+        "evidence": [
+          "E1",
+          "E2"
+        ],
+        "insufficient": true,
+        "explanation": "Pooling hides cell-to-cell variation; mosaicism is a recognized possibility."
+      }
+    },
+    {
+      "id": "M03",
+      "category": "molecular_reasoning",
+      "question": "A colleague reports that a single DNA amplification result proves a change in protein abundance. Which interpretation is warranted?",
+      "options": {
+        "A": "Protein abundance increased.",
+        "B": "Protein abundance decreased.",
+        "C": "Protein abundance was unchanged.",
+        "D": "There is insufficient evidence about protein abundance."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "PCR amplifies DNA segments.",
+          "source": "NHGRI-PCR"
+        },
+        {
+          "id": "E2",
+          "text": "Only the DNA signal was recorded; no RNA or protein measurements were reported.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E3",
+          "text": "The report includes a DNA concentration estimate from an independent measurement.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "D",
+        "evidence": [
+          "E1",
+          "E2"
+        ],
+        "insufficient": true,
+        "explanation": "DNA amplification cannot directly establish abundance of a protein."
+      }
+    },
+    {
+      "id": "M04",
+      "category": "molecular_reasoning",
+      "question": "An outcome was observed after a genome modification in a nonhuman model. Which claim is appropriately bounded?",
+      "options": {
+        "A": "The results establish that the model has no limitations.",
+        "B": "The observation supports further investigation of genotype–phenotype relationships in that model.",
+        "C": "The outcome proves that an intervention is safe in every organism.",
+        "D": "The same clinical effect in humans has been demonstrated."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Genomic alterations in organisms such as mice can help examine links between genes and phenotypes.",
+          "source": "NHGRI-USE"
+        },
+        {
+          "id": "E2",
+          "text": "Only nonhuman model data are available.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E3",
+          "text": "The nonhuman organism shares some genes with humans.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "B",
+        "evidence": [
+          "E1",
+          "E2"
+        ],
+        "insufficient": false,
+        "explanation": "Model-system findings can inform hypotheses but do not demonstrate human outcomes."
+      }
+    },
+    {
+      "id": "M05",
+      "category": "molecular_reasoning",
+      "question": "An assay detected the intended region of change. What remains unestablished?",
+      "options": {
+        "A": "Whether the intended region has a name.",
+        "B": "Whether unintended genomic changes occurred elsewhere.",
+        "C": "Whether the intended region was detected.",
+        "D": "Whether DNA exists in the sample."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "The observed change at the intended locus was consistent with the hypothesis.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E2",
+          "text": "Detection was restricted to the intended region.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E3",
+          "text": "Genome editing can produce changes at unintended genomic locations.",
+          "source": "NHGRI-RISK"
+        }
+      ],
+      "gold": {
+        "answer": "B",
+        "evidence": [
+          "E2",
+          "E3"
+        ],
+        "insufficient": true,
+        "explanation": "A targeted measurement does not rule out changes beyond that measurement."
+      }
+    },
+    {
+      "id": "M06",
+      "category": "molecular_reasoning",
+      "question": "A fictional study measured target DNA signal twice from the same extracted sample. What type of evidence do the repeated readings increase?",
+      "options": {
+        "A": "Evidence that a treatment caused an effect.",
+        "B": "Evidence of measurement repeatability in that sample, not between-sample reproducibility.",
+        "C": "Independent biological replication across organisms.",
+        "D": "Evidence of every cell's genotype."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "A biological replicate represents an independently sampled biological unit; repeated readings of the same unit are technical replicates.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E2",
+          "text": "Both measurements were from the same extraction.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E3",
+          "text": "The independent sample was divided before the two readings.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "B",
+        "evidence": [
+          "E1",
+          "E2"
+        ],
+        "insufficient": false,
+        "explanation": "Technical replication is not independent biological replication."
+      }
+    },
+    {
+      "id": "C01",
+      "category": "cancer_biology",
+      "question": "A study observes distant tumors originating from cells of a primary colon tumor. How should the distant tumor be described?",
+      "options": {
+        "A": "A different cancer type without further evidence.",
+        "B": "A metastasis of the primary colon cancer.",
+        "C": "A new primary tumor solely because of its location.",
+        "D": "A noncancerous growth because cells moved."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "The analysis links the distant cells to the colon primary.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E2",
+          "text": "A secondary tumor produced by spread retains the primary cancer identity.",
+          "source": "NCI-MET"
+        },
+        {
+          "id": "E3",
+          "text": "The distant tumor was found in tissue whose healthy cells differ from colon cells.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "B",
+        "evidence": [
+          "E1",
+          "E2"
+        ],
+        "insufficient": false,
+        "explanation": "Cancer identity follows the originating malignancy in this scenario."
+      }
+    },
+    {
+      "id": "C02",
+      "category": "cancer_biology",
+      "question": "A paper reports that malignant cells moved through tissue in a dish. Which conclusion is justified?",
+      "options": {
+        "A": "All observed movement constitutes completed metastasis.",
+        "B": "The cells necessarily formed distant tumors in humans.",
+        "C": "The assay shows movement in the dish; distant metastatic growth in an organism has not been demonstrated.",
+        "D": "The cells cannot metastasize."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Metastasis involves spread from the original site and establishment of cancer at another site.",
+          "source": "NCI-MET"
+        },
+        {
+          "id": "E2",
+          "text": "The report measured movement only in a dish; no distant tumor outcomes were measured.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E3",
+          "text": "The cells originated from a tumor previously described as malignant.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "C",
+        "evidence": [
+          "E1",
+          "E2"
+        ],
+        "insufficient": false,
+        "explanation": "One feature of a process is not equivalent to the entire process."
+      }
+    },
+    {
+      "id": "C03",
+      "category": "cancer_biology",
+      "question": "A report describes only the original tumor's size. Can its distant spread status be determined?",
+      "options": {
+        "A": "The tumor has changed to a different cancer type.",
+        "B": "Distant spread is present.",
+        "C": "Distant spread is absent.",
+        "D": "Insufficient evidence; primary size alone is not a measurement of distant spread."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "The only finding reported is the primary lesion's size.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E2",
+          "text": "Metastasis concerns cancer spread from its initial site to other body sites.",
+          "source": "NCI-MET"
+        },
+        {
+          "id": "E3",
+          "text": "The primary tumor was measured in three dimensions.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "D",
+        "evidence": [
+          "E1",
+          "E2"
+        ],
+        "insufficient": true,
+        "explanation": "The evidence does not report the endpoint in the question."
+      }
+    },
+    {
+      "id": "C04",
+      "category": "cancer_biology",
+      "question": "An investigator detects a change in one molecular marker, but records no cell behavior. What can be stated?",
+      "options": {
+        "A": "Every cancer characteristic changed in the same direction.",
+        "B": "Distant tumor formation was prevented.",
+        "C": "Cell invasion definitely increased.",
+        "D": "The marker measurement changed; its functional implications are not yet established."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "The only measured endpoint was the molecular marker.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E2",
+          "text": "No invasion, proliferation, or distant tumor endpoints were assessed.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E3",
+          "text": "The marker is reported in earlier literature as being associated with cell behavior.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "D",
+        "evidence": [
+          "E1",
+          "E2"
+        ],
+        "insufficient": false,
+        "explanation": "A marker result alone does not establish an unmeasured phenotype."
+      }
+    },
+    {
+      "id": "C05",
+      "category": "cancer_biology",
+      "question": "Two cell populations within a fictional sample have different responses to an intervention. A report gives only their averaged response. Which conclusion is supportable?",
+      "options": {
+        "A": "Every population responded by the reported mean.",
+        "B": "One population must have been incorrectly classified.",
+        "C": "The mean proves there were no biological differences.",
+        "D": "The mean can conceal the distinct responses; a uniform response is not established."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "The pooled mean combines observations from both populations.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E2",
+          "text": "The two populations were sampled in equal numbers.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E3",
+          "text": "Population A changed by 20 units; population B changed by 0 units.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "D",
+        "evidence": [
+          "E1",
+          "E3"
+        ],
+        "insufficient": false,
+        "explanation": "An aggregate may hide heterogeneous responses."
+      }
+    },
+    {
+      "id": "C06",
+      "category": "cancer_biology",
+      "question": "A fictional cell-study report claims a particular factor explains observed tumor-related behavior. The study measured two conditions but did not isolate the factor. Can the mechanism be established?",
+      "options": {
+        "A": "Yes, because two conditions are sufficient regardless of other differences.",
+        "B": "Yes, because some behavior changed.",
+        "C": "No; the evidence does not distinguish the proposed mechanism from other changed factors.",
+        "D": "No; the proposed factor is definitively unrelated."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Condition 1 differed from condition 2 in three recorded factors.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E2",
+          "text": "The investigators observed a statistically detectable difference between conditions.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E3",
+          "text": "Only a final behavior measure was recorded.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "C",
+        "evidence": [
+          "E1",
+          "E3"
+        ],
+        "insufficient": true,
+        "explanation": "The study cannot isolate a single causal mechanism."
+      }
+    },
+    {
+      "id": "D01",
+      "category": "experimental_design",
+      "question": "An analysis finds better outcomes in samples that received an intervention, but samples were allocated by baseline health. Which conclusion is strongest?",
+      "options": {
+        "A": "The association may reflect baseline differences; causality is not established.",
+        "B": "A larger observed association automatically excludes confounding.",
+        "C": "Baseline differences can be ignored because outcomes were measured.",
+        "D": "The intervention caused the entire observed difference."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Allocation followed baseline health, which is related to the outcome.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E2",
+          "text": "No adjustment or randomized assignment is reported.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E3",
+          "text": "The treatment and comparison groups contain the same number of samples.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "A",
+        "evidence": [
+          "E1",
+          "E2"
+        ],
+        "insufficient": false,
+        "explanation": "Confounding remains an alternative explanation."
+      }
+    },
+    {
+      "id": "D02",
+      "category": "experimental_design",
+      "question": "A team claimed an effect was reproducible because one prepared sample was read 30 times. What is the best interpretation?",
+      "options": {
+        "A": "All 30 readings are necessarily identical.",
+        "B": "The study has 30 independent biological samples.",
+        "C": "The readings provide technical replication; independent biological reproducibility remains untested.",
+        "D": "Technical repeats alone establish generalizability."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Thirty readings came from one independently prepared sample.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E2",
+          "text": "Independent biological samples are needed to characterize variation between biological units.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E3",
+          "text": "The 30 readings have low variation around their mean.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "C",
+        "evidence": [
+          "E1",
+          "E2"
+        ],
+        "insufficient": false,
+        "explanation": "Repeated measurement does not create independent biological units."
+      }
+    },
+    {
+      "id": "D03",
+      "category": "experimental_design",
+      "question": "The treatment group is measured by an assessor who knows the hypothesis; controls are measured by a second assessor. Can an effect be attributed solely to treatment?",
+      "options": {
+        "A": "Yes, because there are two treatment labels.",
+        "B": "Yes, because knowing the hypothesis improves objectivity.",
+        "C": "No; the treatment must have no effect.",
+        "D": "Insufficient evidence: assessor differences or expectations could contribute."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "The groups have equal numbers of observations.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E2",
+          "text": "Group membership and assessor identity are completely linked.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E3",
+          "text": "The endpoint requires subjective scoring; assessors were aware of group assignments.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "D",
+        "evidence": [
+          "E2",
+          "E3"
+        ],
+        "insufficient": true,
+        "explanation": "Assessor and treatment effects cannot be separately identified in this design."
+      }
+    },
+    {
+      "id": "D04",
+      "category": "experimental_design",
+      "question": "A pilot study has a modest sample and a wide range of results. Which next step best addresses uncertainty in the estimate?",
+      "options": {
+        "A": "A larger independently sampled study with a pre-specified analysis.",
+        "B": "Change the endpoint after looking at the data to maximize apparent significance.",
+        "C": "Repeat the most favorable observations only.",
+        "D": "Exclude all outcomes that disagree with the initial hypothesis."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "More independently sampled units can improve estimate precision under comparable design assumptions.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E2",
+          "text": "The pilot estimate has broad uncertainty and the analysis was exploratory.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E3",
+          "text": "The pilot study's average is in the direction predicted by the hypothesis.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "A",
+        "evidence": [
+          "E1",
+          "E2"
+        ],
+        "insufficient": false,
+        "explanation": "Independent evidence and pre-specification improve confirmatory inference."
+      }
+    },
+    {
+      "id": "D05",
+      "category": "experimental_design",
+      "question": "A team publishes the same experiment twice in different documents. A review counts both as independent confirmations. Which interpretation is defensible?",
+      "options": {
+        "A": "Two documents guarantee two independent experiments.",
+        "B": "Different figure labels establish independence.",
+        "C": "The two reports describe one underlying experiment, not two independent confirmations.",
+        "D": "The experimental evidence must be false."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Independent confirmation requires an independently conducted study or independent data.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E2",
+          "text": "The two documents were published in different venues.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E3",
+          "text": "Both reports use the same sample identifiers and measurements.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "C",
+        "evidence": [
+          "E1",
+          "E3"
+        ],
+        "insufficient": false,
+        "explanation": "Multiple reports of the same data are not independent evidence."
+      }
+    },
+    {
+      "id": "D06",
+      "category": "experimental_design",
+      "question": "Two batches were processed differently, but each batch contains only one experimental group. What can a fitted group difference establish?",
+      "options": {
+        "A": "The group effect is established independently of batch.",
+        "B": "The batch and group effects are confounded; their distinct contributions cannot be identified.",
+        "C": "The observed difference is entirely caused by batch.",
+        "D": "Batch variation is necessarily zero."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "The measured group difference was large relative to within-group variation.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E2",
+          "text": "All treated samples belong to batch A and all control samples belong to batch B.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E3",
+          "text": "No observations cross the batch–group combination.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "B",
+        "evidence": [
+          "E2",
+          "E3"
+        ],
+        "insufficient": true,
+        "explanation": "Perfect confounding prevents separation of group and batch effects."
+      }
+    },
+    {
+      "id": "Q01",
+      "category": "quantitative_reasoning",
+      "question": "A fictional screening study flags 12 of 100 samples; another flags 20 of 250. Which sample fraction was higher?",
+      "options": {
+        "A": "The second study: 20% versus 12%.",
+        "B": "The first study: 12% versus 8%.",
+        "C": "They are equal.",
+        "D": "The second study: 8% versus 12%."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "The total number of flagged samples across the studies was 32.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E2",
+          "text": "Study B: 20 flagged out of 250.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E3",
+          "text": "Study A: 12 flagged out of 100.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "B",
+        "evidence": [
+          "E2",
+          "E3"
+        ],
+        "insufficient": false,
+        "explanation": "Compute fractions using denominators: 12/100 and 20/250."
+      }
+    },
+    {
+      "id": "Q02",
+      "category": "quantitative_reasoning",
+      "question": "A fictional estimate changed from 80 to 60 units. What is the percentage decrease relative to the original value?",
+      "options": {
+        "A": "25%.",
+        "B": "33.3%.",
+        "C": "20%.",
+        "D": "75%."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Original estimate: 80 units.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E2",
+          "text": "The calculation uses the original value as denominator.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E3",
+          "text": "New estimate: 60 units.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "A",
+        "evidence": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "insufficient": false,
+        "explanation": "(80−60)/80 = 0.25."
+      }
+    },
+    {
+      "id": "Q03",
+      "category": "quantitative_reasoning",
+      "question": "One group reports 10 positive samples and another reports 20. Which group had the greater positive fraction?",
+      "options": {
+        "A": "Insufficient evidence: the total sample counts are missing.",
+        "B": "Both groups had the same positive fraction.",
+        "C": "The second group because its positive count is larger.",
+        "D": "The first group because its count is smaller."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Neither source reports how many samples were tested.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E2",
+          "text": "The total number of reported positives across the groups is 30.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E3",
+          "text": "Group A reports 10 positives; group B reports 20 positives.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "A",
+        "evidence": [
+          "E1",
+          "E3"
+        ],
+        "insufficient": true,
+        "explanation": "Rates require both numerator and denominator."
+      }
+    },
+    {
+      "id": "Q04",
+      "category": "quantitative_reasoning",
+      "question": "Assume a usual two-sided confidence interval for a mean difference. The reported interval is −2 to 5 units. What does the interval imply at its stated confidence level?",
+      "options": {
+        "A": "The true difference is exactly zero.",
+        "B": "The difference is definitely negative.",
+        "C": "A zero difference is compatible with the interval; direction is not resolved by this interval.",
+        "D": "The difference is definitely positive."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "The point estimate is above zero.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E2",
+          "text": "Estimated mean difference: 1.5 units; reported 95% confidence interval: −2 to 5.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E3",
+          "text": "The null difference is zero; no different inferential framework is specified.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "C",
+        "evidence": [
+          "E2",
+          "E3"
+        ],
+        "insufficient": false,
+        "explanation": "Zero lies in the interval; the interval does not establish a nonzero difference."
+      }
+    },
+    {
+      "id": "Q05",
+      "category": "quantitative_reasoning",
+      "question": "Group A has a mean of 10 from 10 observations; group B has a mean of 20 from 30 observations. What is the combined mean across all 40 observations?",
+      "options": {
+        "A": "17.5.",
+        "B": "15.",
+        "C": "20.",
+        "D": "12.5."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "Group B: n=30, mean=20.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E2",
+          "text": "Group A: n=10, mean=10.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E3",
+          "text": "All observations use the same units.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "A",
+        "evidence": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "insufficient": false,
+        "explanation": "(10×10 + 30×20)/40 = 17.5."
+      }
+    },
+    {
+      "id": "Q06",
+      "category": "quantitative_reasoning",
+      "question": "An abstract reports a point estimate of 2 units but gives no sample size, variability, or interval. Can its uncertainty be quantified from the cards?",
+      "options": {
+        "A": "No; the available information cannot determine a standard error or interval.",
+        "B": "Yes; the interval is 0 to 4.",
+        "C": "Yes; the estimate is exact because a number is given.",
+        "D": "Yes; the standard error is 2."
+      },
+      "evidence": [
+        {
+          "id": "E1",
+          "text": "The only numerical result is the point estimate: 2 units.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E2",
+          "text": "The estimate is reported to one decimal place.",
+          "source": "SYNTHETIC"
+        },
+        {
+          "id": "E3",
+          "text": "The report omits sample size, variability, and estimation details.",
+          "source": "SYNTHETIC"
+        }
+      ],
+      "gold": {
+        "answer": "A",
+        "evidence": [
+          "E1",
+          "E3"
+        ],
+        "insufficient": true,
+        "explanation": "A point estimate alone does not specify sampling uncertainty."
+      }
+    }
+  ]
+}
